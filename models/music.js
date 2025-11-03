@@ -1,26 +1,22 @@
-'use strict';
-const {
-  Model
-} = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-  class music extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
-    static associate(models) {
-      // define association here
-    }
-  }
-  music.init({
-    nama_lagu: DataTypes.STRING,
-    author: DataTypes.STRING,
-    tahun: DataTypes.STRING,
-    genre: DataTypes.STRING
-  }, {
-    sequelize,
-    modelName: 'music',
-  });
-  return music;
-};
+    const music = sequelize.define('music', {
+        id: {
+            type: DataTypes.INTEGER,
+            autoIncrement: true,
+            primaryKey: true
+        },
+        nama_lagu: {
+            type: DataTypes.STRING,
+        },
+        author: {
+            type: DataTypes.STRING,
+        },
+        tahun: {
+            type: DataTypes.STRING,
+        },
+        genre: {
+            type: DataTypes.STRING,
+        }
+    });
+    return music;
+} 
